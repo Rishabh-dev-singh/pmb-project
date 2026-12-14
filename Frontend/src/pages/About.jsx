@@ -21,7 +21,6 @@ import BusinessHead from "../assets/Bussiness_Head.png";
 import ItHead from "../assets/IT_Head.png";
 import LegalHead from "../assets/Legel_Head.jpeg";
 import FinanceHead from "../assets/CFO.jpeg";
-import ChoiceImg from "../assets/Choice.jpeg";
 
 function About() {
   const primaryColor = "#0f4c81"; // Modern Corporate Blue
@@ -449,12 +448,6 @@ function About() {
                 role: "Head of Finance & Accounts",
                 img: FinanceHead,
                 desc: "Accomplished Finance and Accounts professional with over 18 years of experience across manufacturing, banking, NBFC, and financial services sectors. Expertise in financial reporting, GST compliance, taxation, audit management, budgeting, MIS reporting, inventory control, and business finance. Proven track record of driving financial excellence, regulatory compliance, operational efficiency, and strategic decision-making."
-              },
-              {
-                name: "Mr. Aditya Singhal",
-                role: "Independent Director",
-                img: ChoiceImg,
-                desc: "Serves as an Independent Director, bringing a thoughtful and objective approach to the Board. He contributes valuable perspectives to strategic planning, governance, and effective decision-making. His professional experience and strong analytical approach support the organisation in achieving its long-term objectives. As an Independent Director, he is committed to promoting transparency, responsible governance, and sustainable growth."
               }
             ].map((leader, index) => (
               <Grid item xs={12} sm={6} md={4} key={index}>

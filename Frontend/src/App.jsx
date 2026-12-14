@@ -21,9 +21,11 @@ import IndustryLogin from "./pages/Industry_requirement/WelcomePage";
 // 1. Industry Dashboard Import karein
 import IndustryDashboard from "./pages/Industry_requirement/IndustryDashboard";
 import RequirementForm from "./pages/Industry_requirement/RequirementForm";
+import BirthdayCelebration from "./components/BirthdayCelebration";
 function App() {
   return (
     <BrowserRouter>
+      <BirthdayCelebration />
       <Box
         sx={{
           display: "flex",
