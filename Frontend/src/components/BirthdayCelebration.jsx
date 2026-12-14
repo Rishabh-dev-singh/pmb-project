@@ -231,6 +231,7 @@ export default function BirthdayCelebration() {
   }, []);
 
   const tryPlayAudio = useCallback(() => {
+    if (!visible) return;
     const audio = audioRef.current;
     if (!audio) return;
     if (
@@ -247,7 +248,7 @@ export default function BirthdayCelebration() {
         .then(() => setAudioBlocked(false))
         .catch(() => setAudioBlocked(true));
     }
-  }, []);
+  }, [visible]);
 
   useEffect(() => {
     const onResize = () => {
@@ -332,21 +333,21 @@ export default function BirthdayCelebration() {
 
   return (
     <>
-      <audio
-        ref={audioRef}
-        src={birthdayAudio}
-        autoPlay
-        preload="auto"
-        onLoadedMetadata={(e) => {
-          if (e.currentTarget.currentTime < AUDIO_START_SEC) {
-            e.currentTarget.currentTime = AUDIO_START_SEC;
-          }
-          if (visible) {
+      {visible && (
+        <audio
+          ref={audioRef}
+          src={birthdayAudio}
+          autoPlay
+          preload="auto"
+          onLoadedMetadata={(e) => {
+            if (e.currentTarget.currentTime < AUDIO_START_SEC) {
+              e.currentTarget.currentTime = AUDIO_START_SEC;
+            }
             e.currentTarget.play().catch(() => {});
-          }
-        }}
-        onEnded={handleAudioEnded}
-      />
+          }}
+          onEnded={handleAudioEnded}
+        />
+      )}
       <AnimatePresence>
       {visible && (
         <motion.div
