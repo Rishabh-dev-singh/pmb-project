@@ -11,7 +11,8 @@ import atarSirPhoto from "../assets/ATAR SIR BIRTHDAY.jpeg";
 import birthdayAudio from "../assets/happy birthday.mpeg";
 
 // Set to false when ready to restrict strictly to December 15
-const TESTING_MODE = true;
+const TESTING_MODE = false;
+const BIRTHDAY_YEAR = 2026;
 const BIRTHDAY_MONTH = 11; // 0-indexed: 11 = December
 const BIRTHDAY_DAY = 15;
 const AUTO_CLOSE_MS = 60000;
@@ -217,6 +218,7 @@ export default function BirthdayCelebration() {
     generateConfetti(1, typeof window !== "undefined" ? window.innerWidth < 640 : false)
   );
   const [isPaused, setIsPaused] = useState(false);
+  const [audioBlocked, setAudioBlocked] = useState(false);
   const audioRef = useRef(null);
 
   const stopAudio = useCallback(() => {
@@ -225,17 +227,26 @@ export default function BirthdayCelebration() {
       audio.pause();
       audio.currentTime = AUDIO_START_SEC;
     }
+    setAudioBlocked(false);
   }, []);
 
   const tryPlayAudio = useCallback(() => {
     const audio = audioRef.current;
     if (!audio) return;
-    if (audio.currentTime < AUDIO_START_SEC) {
+    if (
+      audio.currentTime < AUDIO_START_SEC &&
+      (!audio.duration || AUDIO_START_SEC < audio.duration)
+    ) {
       audio.currentTime = AUDIO_START_SEC;
     }
     audio.muted = false;
     audio.volume = 0.85;
-    audio.play().catch(() => {});
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => setAudioBlocked(false))
+        .catch(() => setAudioBlocked(true));
+    }
   }, []);
 
   useEffect(() => {
@@ -256,7 +267,9 @@ export default function BirthdayCelebration() {
     if (TESTING_MODE) return true;
     const now = new Date();
     const isBirthday =
-      now.getMonth() === BIRTHDAY_MONTH && now.getDate() === BIRTHDAY_DAY;
+      now.getFullYear() === BIRTHDAY_YEAR &&
+      now.getMonth() === BIRTHDAY_MONTH &&
+      now.getDate() === BIRTHDAY_DAY;
     if (!isBirthday) return false;
     return !sessionStorage.getItem("atar_sir_birthday_seen_2026");
   }, []);
@@ -756,6 +769,23 @@ export default function BirthdayCelebration() {
                 Continue to Website
               </button>
             </motion.div>
+
+            {/* Subtle Hint Only If Browser Blocked Autoplay */}
+            {audioBlocked && (
+              <div
+                onClick={tryPlayAudio}
+                style={{
+                  marginTop: "14px",
+                  fontSize: "12px",
+                  color: "#FDE68A",
+                  opacity: 0.9,
+                  cursor: "pointer",
+                  letterSpacing: "0.4px",
+                }}
+              >
+                🎵 Tap anywhere to start Birthday Music
+              </div>
+            )}
 
             {/* Subtle Auto-Close Progress Bar */}
             {!isPaused && (
